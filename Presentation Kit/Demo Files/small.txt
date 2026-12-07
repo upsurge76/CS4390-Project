@@ -1,0 +1,4 @@
+CS 4390 peer-to-peer file sharing demonstration
+
+Peer 1 has this text file. Peer 2 has Small-Memory-4k.jpg.
+Peers 3 through 13 download both files.

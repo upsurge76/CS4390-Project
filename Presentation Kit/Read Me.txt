@@ -1,0 +1,105 @@
+CS 4390 FINAL DEMO
+=================
+Copy this entire folder to each Windows 10/11 computer (64-bit). Put both
+computers on the same Wi-Fi, Ethernet network or phone hotspot. Keep the
+folder somewhere you can write to, such as a folder on your Desktop.
+No installs are needed.
+
+BEFORE CLASS
+------------
+If you set up or rehearsed with an earlier copy of the kit, select your
+role and press 8, then 9, on both computers before starting the tracker.
+Type RESET when asked. This keeps the tracker address and loads the
+cropped JPEG and current timing settings.
+
+1. Double-click Start Demo.cmd on both computers. At the first prompt:
+   * On the computer running the tracker, enter 1 for Tracker.
+   * On the other computer, enter 2 for Peers. It will run all 13 peers.
+   Leave both menus open.
+2. On the Tracker computer's main menu, enter 0. A numbered list shows
+   the local IPv4 addresses and their network adapters. Choose the row
+   for the connection the two computers share. For example, if both are
+   on a phone hotspot, choose the Wi-Fi row and note its IPv4 address.
+   On the Peers computer's main menu, enter 0 and type that exact address.
+   For example, if Tracker shows 192.168.43.17, enter 192.168.43.17 on Peers.
+   Confirm both menus display the same tracker address.
+3. On Tracker, choose 3 and wait for "Tracker ready". On Peers, choose 7
+   and look for "Connection OK". If Windows Firewall prompts, allow the
+   tracker on the network profile you are using for this demo. If campus
+   Wi-Fi isolates the computers, switch to a phone hotspot and repeat 0.
+4. Rehearse the presentation below. After the rehearsal, choose 8 and then
+   9 on both computers to get ready for class. Type RESET when asked.
+   Reset clears the role's generated files and logs and restores the seed
+   files. If the network changes before the demo, repeat steps 2 and 3,
+   then stop the tracker.
+
+IN CLASS - PRESS EACH NUMBER, THEN ENTER
+---------------------------------------
+1. TRACKER press 1, then PEERS press 1.
+   Each computer opens a Command Prompt with ipconfig. Point out its IPv4
+   address on the demo network. Return to each menu with Alt+Tab.
+
+2. TRACKER press 2, then PEERS press 2.
+   On Tracker, show that the torrents folder is empty and briefly show
+   the config in Notepad. On Peers, show the two Explorer windows.
+   Peer1 has small.txt and Peer2 has Small-Memory-4k.jpg. Point out the
+   tracker's IPv4 address in the Peers config. Return to the menus.
+
+3. TRACKER press 3. Wait for "Tracker ready" in the new window. Say "Ready"
+   to the Peers operator. PEERS then press 3. This starts the demo clock
+   and launches Peers 1 and 2 at 0:00. Leave the live peer window open.
+
+4. Wait until the live peer window shows both createtracker lines.
+   PEERS return to the menu and press 4 to show those two lines.
+   TRACKER press 4 to open the two .track files' folder. Point out
+   small.txt.track and Small-Memory-4k.jpg.track in Explorer. Switch back
+   to the live peer window on the Peers computer.
+
+5. At 0:30, watch the live peer window. The script starts Peers 3 through
+   8 automatically. Point out LIST, both GET requests, and the address
+   and port printed for a downloaded segment.
+
+6. At 1:30, keep the live peer window visible. The script starts Peers 9
+   through 13 automatically. Point out "Peer1 terminated" and
+   "Peer2 terminated", then show that segments are still coming from
+   other peers.
+
+7. Around 2:51, wait for "All 11 downloading peers saved both files".
+   PEERS return to the menu and press 5. Show the table for Peers 3
+   through 13 and the two files in Peer13's Explorer window.
+
+8. PEERS return to the menu and press 6. Show both MD5 hashes and the
+   green MATCH message. Use the design answers below for questions.
+
+9. After questions, TRACKER return to the menu and press 8 to stop the
+   tracker. Press Q on each main menu to close it.
+
+QUICK DESIGN ANSWERS
+--------------------
+* The tracker stores file metadata and lists available ranges and endpoints
+  in .track files. Actual file bytes travel directly between peers.
+* A logged segment contains up to 112 KiB. A peer requests the segment in
+  chunks of at most 1,024 bytes. Each downloader can fetch separate segments
+  concurrently, tries the newest reachable source covering a segment, and
+  tries another source if a listed source goes offline.
+* A peer serves a segment after saving it in the cache. The first wave's
+  peers start at different offsets, so they collectively have the entire
+  file when the original seed exits. The cropped 1.74 MiB JPEG is paced in
+  segment pairs, with the last pair requested 80.4 seconds into a download.
+* The peer checks the MD5 of each tracker reply and the final file. Finished
+  segments are cached by file hash, so an interrupted peer can reuse them
+  on restart. The presentation reset clears the caches.
+
+BUILD DETAILS
+-------------
+This demo ports Group 17's midterm tracker and peer protocol from p2p/ at
+commit 9c4eb4c to C# and adds parallel downloads, partial sharing, and the
+timed final-demo handoff. Windows PowerShell loads the code using the
+built-in .NET Framework. The source and Makefile are in Support\Source.
+For a standalone build check, run make -f Makefile there with GNU Make and
+the .NET Framework csc.exe on PATH. The demo loads the source at startup.
+Demo timing, file names, folder names and ports are in
+Support\Demo Settings.psd1. Option 0 writes the active IP and per-role
+config into Demo Workspace.
+
+Project source: https://github.com/upsurge76/CS4390-Project/tree/9c4eb4c8ad39b444cfce5e6d8e77bebdcce56abd/p2p

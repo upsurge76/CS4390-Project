@@ -1,0 +1,13 @@
+Role                 Tracker
+Tracker IPv4         192.168.137.1
+Tracker TCP port     47321
+Tracker folder       torrents
+Peer shared folder   shared
+Peer cache folder    cache
+Peer TCP ports       47331 through 47343
+Tracker refresh      4 seconds
+Seeds at 0 s         Peers 1, 2
+At 30 s             Peers 3, 4, 5, 6, 7, 8
+At 90 s             Peers 9, 10, 11, 12, 13, then stop the seeds
+Segment size         114688 bytes
+Large-file pacing    10050 ms per pair of segments
